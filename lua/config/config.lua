@@ -1,3 +1,15 @@
+vim.g.clipboard = {
+  name = 'OSC 52',
+  copy = {
+    ['+'] = require('vim.ui.clipboard.osc52').copy('+'),
+    ['*'] = require('vim.ui.clipboard.osc52').copy('*'),
+  },
+  paste = {
+    ['+'] = require('vim.ui.clipboard.osc52').paste('+'),
+    ['*'] = require('vim.ui.clipboard.osc52').paste('*'),
+  },
+}
+
 vim.opt.nu = true
 vim.opt.relativenumber = true
 
@@ -22,6 +34,15 @@ vim.opt.updatetime = 50
 vim.g.mapleader = " "
 
 vim.opt.showmode = true
+
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+    callback = function()
+        vim.api.nvim_set_hl(0, "WinSeparator", { fg = "#6c7086", bold = true })
+    end,
+})
+-- Trigger for the current colorscheme
+vim.api.nvim_set_hl(0, "WinSeparator", { fg = "#6c7086", bold = true })
 
 vim.diagnostic.config({
 	severity = true,

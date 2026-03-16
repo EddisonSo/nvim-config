@@ -1,5 +1,3 @@
-local harpoon = require("harpoon")
-local osc52  = require("osc52")
 local builtin = require("telescope.builtin")
 
 vim.g.mapleader = " "
@@ -55,37 +53,9 @@ vim.keymap.set('n', '<C-Down>', '<CMD>resize -3<CR>', { noremap = true, silent =
 
 vim.keymap.set('t', '<C-Space>', [[<C-\><C-n>:q<CR>]], { noremap = true, silent = true, desc = "Exit terminal mode" })
 
-vim.keymap.set("n", "<leader>a", function()
-    harpoon:list():add()
-end, { desc = "Add file to Harpoon" })
 
-vim.keymap.set("n", "<C-m>", function()
-    harpoon:list():toggle_quick_menu()
-end, { desc = "Toggle Harpoon quick menu" })
-
-vim.keymap.set("n", "<leader>1", function()
-    harpoon:list():select(1)
-end, { desc = "Go to Harpoon file 1" })
-
-vim.keymap.set("n", "<leader>2", function()
-    harpoon:list():select(2)
-end, { desc = "Go to Harpoon file 2" })
-
-vim.keymap.set("n", "<leader>3", function()
-    harpoon:list():select(3)
-end, { desc = "Go to Harpoon file 3" })
-
-vim.keymap.set("n", "<leader>4", function()
-    harpoon:list():select(4)
-end, { desc = "Go to Harpoon file 4" })
-
-vim.keymap.set("n", "<leader>y", function()
-    osc52:copy_operator()
-end, { expr = true, desc = "Copy current file path to clipboard" })
-
-vim.keymap.set("v", "<leader>y", function()
-    osc52:copy_operator()
-end, { desc = "Copy selected file path to clipboard" })
+vim.keymap.set({"n", "v"}, "<leader>y", '"+y', { desc = "Copy to system clipboard" })
+vim.keymap.set("n", "<leader>Y", '"+Y', { desc = "Copy line to system clipboard" })
 
 vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope find files" })
 vim.keymap.set("n", "<leader>fg", builtin.git_files, { desc = "Telescope live grep" })
@@ -95,4 +65,11 @@ vim.keymap.set("n", "<leader>fl", builtin.live_grep, { desc = "Telescope live gr
 vim.keymap.set("n", "<leader>gd", builtin.lsp_definitions, { desc = "Telescope LSP definitions" })
 vim.keymap.set("n", "<leader>gr", builtin.lsp_references, { desc = "Telescope LSP references" })
 vim.keymap.set("n", "<leader>gi", builtin.lsp_implementations, { desc = "Telescope LSP implementations" })
+vim.keymap.set("n", "<leader>gn", vim.lsp.buf.incoming_calls, { desc = "LSP incoming calls" })
+vim.keymap.set("n", "<leader>go", vim.lsp.buf.outgoing_calls, { desc = "LSP outgoing calls" })
+
+vim.keymap.set("n", "<leader>wh", "<C-w>h", { desc = "Move to left window" })
+vim.keymap.set("n", "<leader>wj", "<C-w>j", { desc = "Move to below window" })
+vim.keymap.set("n", "<leader>wk", "<C-w>k", { desc = "Move to above window" })
+vim.keymap.set("n", "<leader>wl", "<C-w>l", { desc = "Move to right window" })
 
